@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sisu — Learn Finnish, finally.</title>
+  <meta name="description" content="The fastest way to start speaking real Finnish. No confusion, no paywalls, no nonsense. Free forever." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sisu — Learn Finnish, finally." />
+  <meta property="og:description" content="The fastest way to start speaking real Finnish. Free forever." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /* ─── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── Tokens ────────────────────────────────────────────── */
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --primary: #1B5E8A;
+      --primary-mid: #2471A3;
+      --primary-light: #3498DB;
+      --primary-pale: #EBF5FB;
+      --primary-border: #D0E8F5;
+      --text: #1A1D23;
+      --text-secondary: #4A5568;
+      --text-tertiary: #8A95A3;
+      --border: #E2E8F0;
+      --success: #27AE60;
+      --gold: #F39C12;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 4px rgba(26,29,35,.06);
+      --shadow-md: 0 4px 16px rgba(26,29,35,.08);
+      --shadow-lg: 0 8px 32px rgba(27,94,138,.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Layout helpers ────────────────────────────────────── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── Nav ───────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,248,250,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--text); opacity: .5; font-weight: 400; font-size: 13px; margin-left: 6px; }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: var(--shadow-lg);
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-mid);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 36px rgba(27,94,138,.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 2px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--primary-pale); }
+
+    /* ─── Hero ──────────────────────────────────────────────── */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .hero-flag {
+      font-size: 56px;
+      margin-bottom: 24px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--primary-pale);
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -2px;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 .accent { color: var(--primary); }
+
+    .hero-sub {
+      font-size: clamp(17px, 2.5vw, 21px);
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .hero-cta-row .btn-primary { padding: 16px 36px; font-size: 17px; border-radius: 14px; }
+    .hero-cta-row .btn-secondary { padding: 14px 28px; font-size: 16px; border-radius: 14px; border-width: 2px; }
+
+    .hero-free-note {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    /* Phrase preview */
+    .phrase-preview {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+
+    .phrase-chip {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .phrase-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .phrase-chip .fi { font-size: 20px; font-weight: 800; color: var(--primary); display: block; }
+    .phrase-chip .ph { font-size: 11px; color: var(--text-tertiary); font-style: italic; display: block; margin-top: 2px; }
+    .phrase-chip .en { font-size: 13px; color: var(--text-secondary); font-weight: 600; display: block; margin-top: 4px; }
+
+    /* ─── vs Duolingo bar ───────────────────────────────────── */
+    .vs-bar {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 0;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    /* ─── Comparison ────────────────────────────────────────── */
+    section { padding: 80px 0; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    .compare-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-card.them { opacity: .7; }
+
+    .compare-card-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compare-card.us .compare-card-label { color: var(--primary); }
+    .compare-card.them .compare-card-label { color: var(--text-tertiary); }
+
+    .compare-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .compare-icon-yes { color: var(--success); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+    .compare-icon-no  { color: #ccc; font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+
+    /* ─── How it works ──────────────────────────────────────── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--primary-pale);
+      border: 1.5px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -.3px;
+    }
+
+    .step-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── Sample Lesson ─────────────────────────────────────── */
+    .lesson-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      font-size: 15px;
+    }
+
+    .lesson-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .lesson-table td { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .lesson-table tr:last-child td { border-bottom: none; }
+    .lesson-table tr:hover td { background: var(--primary-pale); }
+
+    .fi-word { font-weight: 800; color: var(--primary); font-size: 17px; }
+    .ph-word { font-size: 12px; color: var(--text-tertiary); font-style: italic; display: block; }
+
+    /* ─── Science section ───────────────────────────────────── */
+    .science-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .science-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .science-card .icon { font-size: 32px; margin-bottom: 14px; }
+    .science-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .science-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── Sustainability ────────────────────────────────────── */
+    .sustain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .sustain-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+    }
+
+    .sustain-card h4 { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+    .sustain-card p { color: var(--text-secondary); line-height: 1.5; }
+    .sustain-card .pros { color: var(--success); font-size: 12px; font-weight: 600; margin-top: 8px; }
+    .sustain-card .cons { color: #999; font-size: 12px; font-weight: 600; margin-top: 4px; }
+
+    /* ─── CTA section ───────────────────────────────────────── */
+    .cta-section {
+      background: var(--primary);
+      border-radius: var(--radius-xl);
+      padding: 64px 48px;
+      text-align: center;
+      color: #fff;
+      margin: 0 24px 80px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-section h2 { color: #fff; font-size: clamp(28px, 4vw, 48px); margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,.8); font-size: 18px; margin-bottom: 36px; }
+
+    .cta-section .btn-white {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 14px;
+      padding: 18px 44px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .15s, box-shadow .2s;
+      box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    }
+
+    .cta-section .btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,.2); }
+
+    .cta-note { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 16px; }
+
+    /* ─── Footer ────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-logo { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+    footer p { font-size: 13px; color: var(--text-tertiary); margin-top: 8px; }
+
+    .footer-links { display: flex; gap: 24px; justify-content: center; margin-top: 16px; }
+    .footer-links a { font-size: 13px; color: var(--text-tertiary); text-decoration: none; }
+    .footer-links a:hover { color: var(--primary); }
+
+    /* ─── Responsive ────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav .inner { padding: 12px 20px; }
+      .nav-links { gap: 16px; }
+      .hero { padding: 60px 0 48px; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 40px 24px; margin: 0 16px 60px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ──────────────────────────────────────────────── -->
+  <nav>
+    <div class="inner">
+      <a href="#" class="logo">Sisu <span>Finnish learning</span></a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#sample-lesson">Sample lesson</a>
+        <a href="#science">The science</a>
+        <a href="#free">Why it's free</a>
+        <a href="#download" class="btn-primary">Download free →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-flag">🇫🇮</span>
+
+      <div class="hero-eyebrow">Free forever · No ads · No paywalls</div>
+
+      <h1>Learn Finnish.<br><span class="accent">Finally.</span></h1>
+
+      <p class="hero-sub">
+        The fastest way to start speaking real Finnish. No confusion. No nonsense. Just the words and phrases you'll actually use.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#download" class="btn-primary">Start learning free →</a>
+        <a href="#sample-lesson" class="btn-secondary">See a sample lesson</a>
+      </div>
+
+      <p class="hero-free-note">100% free · No account required · Works on iOS & Android</p>
+
+      <!-- Phrase preview -->
+      <div class="phrase-preview">
+        <div class="phrase-chip">
+          <span class="fi">Hei</span>
+          <span class="ph">[hey]</span>
+          <span class="en">Hi</span>
+        </div>
+        <div class="phrase-chip">
+          <span class="fi">Kiitos</span>
+          <span class="ph">[kee-tos]</span>
+          <span class="en">Thank you</span>
+        </div>
+        <div class="phrase-chip">
+          <span class="fi">Hauska tutustua</span>
+          <span class="ph">[hows-ka too-toos-too-ah]</span>
+          <span class="en">Nice to meet you</span>
+        </div>
+        <div class="phrase-chip">
+          <span class="fi">Hyvää päivää</span>
+          <span class="ph">[hüh-vää pay-vää]</span>
+          <span class="en">Good afternoon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── vs Duolingo bar ───────────────────────────────────── -->
+  <div class="vs-bar">
+    Deliberately designed to be more effective than Duolingo for absolute beginners. Here's why.
+  </div>
+
+  <!-- ─── Comparison ────────────────────────────────────────── -->
+  <section id="compare">
+    <div class="container">
+      <div class="section-label">Why Sisu is different</div>
+      <h2>Built for real learners,<br>not engagement metrics.</h2>
+      <p class="section-sub">Most apps are optimised for daily active users. Sisu is optimised for language acquisition.</p>
+
+      <div class="compare-grid">
+        <div class="compare-card us">
+          <div class="compare-card-label">🇫🇮 Sisu</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> Real-world phrases from day one</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> SM-2 spaced repetition (proven science)</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> Grammar explained through patterns, not rules</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> Phonetic guide on every phrase</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> Confidence tracking (not streak anxiety)</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> No ads, no paywalls, ever</div>
+          <div class="compare-row"><span class="compare-icon-yes">✓</span> One focus per screen — zero cognitive overload</div>
+        </div>
+
+        <div class="compare-card them">
+          <div class="compare-card-label">🦉 Typical language apps</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Nonsense sentences ("The cat drinks beer")</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Basic repetition, not spaced repetition</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Grammar rules dumped early → overwhelm</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Pronunciation left to guesswork</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Streak anxiety → guilt-driven usage</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Core features locked behind paywall</div>
+          <div class="compare-row"><span class="compare-icon-no">✗</span> Cluttered UI with multiple distractions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How it works ─────────────────────────────────────── -->
+  <section id="how-it-works" style="background: var(--surface);">
+    <div class="container">
+      <div class="section-label">The method</div>
+      <h2>Five minutes a day.<br>Real progress.</h2>
+      <p class="section-sub">Every session follows a loop designed by language acquisition research, not engagement teams.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Smart review</h3>
+          <p>We surface only the phrases your brain is about to forget — not everything you've learned. Efficient and effective.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Learn 2–3 new phrases</h3>
+          <p>Context-first. You learn "at a café" or "meeting someone" — not random vocabulary lists. Phrases you'll actually use.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Practice in 3 ways</h3>
+          <p>Listen and identify, build the sentence, then translate. Three exercise types to cement the memory from different angles.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Leave with a win</h3>
+          <p>Every session ends with "You can now say…" — a list of real-world phrases you've genuinely acquired.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Sample Lesson ─────────────────────────────────────── -->
+  <section id="sample-lesson">
+    <div class="container">
+      <div class="section-label">Full sample lesson</div>
+      <h2>Lesson: Greetings</h2>
+      <p class="section-sub">Here's exactly what you'd learn in Lesson 1. 8 phrases, immediately usable.</p>
+
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>Finnish</th>
+            <th>Pronunciation</th>
+            <th>English</th>
+            <th>When to use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fi-word">Hei</span><span class="ph-word">[hey]</span></td>
+            <td>HEY</td>
+            <td>Hi / Hello</td>
+            <td>Any situation. Universal, warm.</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Moi</span><span class="ph-word">[moy]</span></td>
+            <td>MOY</td>
+            <td>Hey (casual)</td>
+            <td>Friends, shops, casual encounters</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Hyvää huomenta</span><span class="ph-word">[hüh-vää hoo-oh-men-ta]</span></td>
+            <td>HÜ·vää HUO·men·ta</td>
+            <td>Good morning</td>
+            <td>Before noon. Pattern: Hyvää + time of day</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Hyvää päivää</span><span class="ph-word">[hüh-vää pay-vää]</span></td>
+            <td>HÜ·vää PÄI·vää</td>
+            <td>Good afternoon</td>
+            <td>Midday to evening. Slightly formal.</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Hyvää iltaa</span><span class="ph-word">[hüh-vää il-taa]</span></td>
+            <td>HÜ·vää IL·taa</td>
+            <td>Good evening</td>
+            <td>Same pattern — iltaa = evening</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Hei hei</span><span class="ph-word">[hey hey]</span></td>
+            <td>HEY hey</td>
+            <td>Bye bye</td>
+            <td>The most natural Finnish goodbye</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Kuinka voit?</span><span class="ph-word">[koo-in-ka voit]</span></td>
+            <td>KUIN·ka VOIT</td>
+            <td>How are you?</td>
+            <td>Polite enquiry after greeting</td>
+          </tr>
+          <tr>
+            <td><span class="fi-word">Olen hyvin, kiitos</span><span class="ph-word">[oh-len hüh-vin, kee-tos]</span></td>
+            <td>O·len HÜ·vin, KII·tos</td>
+            <td>I'm fine, thank you</td>
+            <td>Standard positive response</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 24px; padding: 20px 24px; background: var(--primary-pale); border: 1px solid var(--primary-border); border-radius: var(--radius-lg); font-size: 14px; color: var(--text-secondary);">
+        💡 <strong style="color: var(--primary);">Pattern spotted:</strong> "Hyvää + time of day" is the Finnish formula for time-specific greetings. You just implicitly learned a grammar pattern without being taught it explicitly.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Science section ──────────────────────────────────── -->
+  <section id="science" style="background: var(--surface);">
+    <div class="container">
+      <div class="section-label">The science behind Sisu</div>
+      <h2>How memory actually works.</h2>
+      <p class="section-sub">Every feature in Sisu traces back to peer-reviewed language acquisition research.</p>
+
+      <div class="science-grid">
+        <div class="science-card">
+          <div class="icon">🧠</div>
+          <h3>Spaced Repetition (SM-2)</h3>
+          <p>Phrases surface just as you're about to forget them. Each correct recall extends the interval. Science-backed since 1987.</p>
+        </div>
+        <div class="science-card">
+          <div class="icon">🌊</div>
+          <h3>Comprehensible Input</h3>
+          <p>Krashen's Input Hypothesis: you acquire language when you understand messages slightly beyond your current level.</p>
+        </div>
+        <div class="science-card">
+          <div class="icon">🎯</div>
+          <h3>Retrieval Practice</h3>
+          <p>Testing yourself is more effective than re-reading. Every exercise in Sisu forces active retrieval, not passive review.</p>
+        </div>
+        <div class="science-card">
+          <div class="icon">🔀</div>
+          <h3>Interleaving</h3>
+          <p>Mixing topics within a session improves long-term retention compared to blocked practice on single topics.</p>
+        </div>
+        <div class="science-card">
+          <div class="icon">💪</div>
+          <h3>Desirable Difficulty</h3>
+          <p>Learning that feels slightly challenging sticks better. We calibrate difficulty so it feels "surprisingly easy" while maximising retention.</p>
+        </div>
+        <div class="science-card">
+          <div class="icon">🌱</div>
+          <h3>Implicit Grammar</h3>
+          <p>You learn grammar patterns through exposure first, explanation later. Exactly how children acquire their first language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Sustainability ────────────────────────────────────── -->
+  <section id="free">
+    <div class="container">
+      <div class="section-label">How we stay free</div>
+      <h2>Free forever is a design decision,<br>not a marketing line.</h2>
+      <p class="section-sub">Here's how Sisu sustains itself without ever charging you or serving harmful ads.</p>
+
+      <div class="sustain-grid">
+        <div class="sustain-card">
+          <h4>💛 Optional Donations</h4>
+          <p>If Sisu helps you, you can support it voluntarily. Open Collective model — complete transparency on where money goes.</p>
+          <p class="pros">✓ Zero pressure · Zero paywall · Aligned incentives</p>
+          <p class="cons">Risk: unpredictable income</p>
+        </div>
+        <div class="sustain-card">
+          <h4>🏛️ Education Grants</h4>
+          <p>Finnish culture institutes, EU digital education funds, and language preservation organisations support free language learning tools.</p>
+          <p class="pros">✓ Mission-aligned · Non-commercial</p>
+          <p class="cons">Risk: application overhead, conditions</p>
+        </div>
+        <div class="sustain-card">
+          <h4>🤝 Ethical Sponsorships</h4>
+          <p>Non-intrusive partnerships with Finnish tourism, education, or cultural organisations — never inside the learning flow.</p>
+          <p class="pros">✓ Stable revenue · Non-disruptive</p>
+          <p class="cons">Risk: brand alignment must be perfect</p>
+        </div>
+        <div class="sustain-card">
+          <h4>🌍 Open Source</h4>
+          <p>Community-contributed content reduces production cost. Transparent codebase builds trust and invites collaboration.</p>
+          <p class="pros">✓ Scales without cost · Community ownership</p>
+          <p class="cons">Risk: quality control, moderation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────────────────────── -->
+  <div id="download" class="container">
+    <div class="cta-section">
+      <h2>Start speaking Finnish today.</h2>
+      <p>Your first lesson takes 5 minutes. By the end, you'll be able to greet someone in Finnish. That's not nothing.</p>
+      <a href="#" class="btn-white">Download Sisu — Free →</a>
+      <p class="cta-note">iOS & Android · No account required · 100% free</p>
+    </div>
+  </div>
+
+  <!-- ─── Footer ────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">Sisu</div>
+    <p>The fastest way to real Finnish. Free forever.</p>
+    <div class="footer-links">
+      <a href="#">GitHub</a>
+      <a href="#">Open Collective</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </div>
+    <p style="margin-top: 24px; font-size: 12px; color: #ccc;">
+      Built with ❤️ and a healthy respect for the Finnish language.<br>
+      "Sisu" — Finnish for grit, determination, and the will to keep going.
+    </p>
+  </footer>
+
+</body>
+</html>
